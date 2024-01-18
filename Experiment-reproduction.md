@@ -11,7 +11,7 @@ The dataset comprises TEs corresponding to different superfamilies and non-TEs, 
 # Outputs:
 #        all_repbase.ref: all Repbase database sequences
 python ${pathTo}/utils/preprocess_repbase.py \
---repbase_dir ${pathTo}/RepBase*.fasta \
+--repbase_dir ${pathTo}/RepBase${version}.fasta \
 --out_dir ${out_dir}
 # e.g., my command: 
 # python /home/hukang/NeuralTE/utils/preprocess_repbase.py \
