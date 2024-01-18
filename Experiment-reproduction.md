@@ -36,7 +36,7 @@ Align the `all_repbase.ref` from the output directory of the previous step to th
 #        all_repbase.ref: dataset containing TSD and termini information
 #        all_repbase.ref.domain: mapping file indicating the positions of TEs and domains
 python ${pathTo}/NeuralTE/src/Trainer.py \
---data ${pathTo}/train.ref \
+--data ${Step1_out_dir}/train.ref \
 --genome ${pathTo}/NeuralTE/data/genome.info \
 --is_train 1 \
 --is_predict 0 \
@@ -73,7 +73,7 @@ The all_repbase.ref generated in Step 2 is split into training and testing sets 
 #        train.ref: 80% of all_repbase.ref forming the training set
 #        test.ref: 20% of all_repbase.ref forming the test set
 python ${pathTo}/utils/split_train_test.py \
- --data_path ${pathTo}/all_repbase.ref \
+ --data_path ${Step1_out_dir}/all_repbase.ref \
  --out_dir ${out_dir} \
  --ratio 0.8
 # e.g., my command:
@@ -99,7 +99,7 @@ cp ${outdir}/all_repbase.ref.domain ${outdir}/test.ref.domain
 # Outputs:
 #        model_${time}.h5: Generate an h5 format file in the ${pathTo}/NeuralTE/models directory
 python ${pathTo}/NeuralTE/src/Trainer.py \
- --data ${pathTo}/train.ref \
+ --data ${Step3.1_out_dir}/train.ref \
  --is_train 1 \
  --is_predict 0 \
  --use_TSD 1 \
@@ -126,7 +126,7 @@ python ${pathTo}/NeuralTE/src/Trainer.py \
 #        classified.info: Classification labels corresponding to TE names
 #        classified_TE.fa: Classified TE library
 python ${pathTo}/NeuralTE/src/Classifier.py \
- --data ${pathTo}/test.ref \
+ --data ${Step3.1_out_dir}/test.ref \
  --model_path ${pathTo}/NeuralTE/models/model_${time}.h5 \
  --use_TSD 1 \
  --is_predict 0 \
@@ -153,7 +153,7 @@ Input the all_repbase.ref generated in Step 2 into CrossValidator.py. Conduct ab
 # Outputs:
 #        Evaluation of metrics
 python ${pathTo}/NeuralTE/src/CrossValidator.py \
- --data ${pathTo}/all_repbase.ref \
+ --data ${Step1_out_dir}/all_repbase.ref \
  --use_TSD 1 \
 --use_terminal 1 \
 --use_domain 1 \
@@ -189,8 +189,8 @@ Non-autonomous DNA transposons were extracted from all_repbase.ref generated in 
 #        data_path: all_repbase.ref
 #        outpath: all_repbase.non_auto.ref
 python ${pathTo}/NeuralTE/utils/extract_non_auto_DNA.py \
- --data ${pathTo}/all_repbase.ref \
- --out_path ${pathTo}/all_repbase.non_auto.ref
+ --data ${Step1_out_dir}/all_repbase.ref \
+ --out_path ${out_dir}/all_repbase.non_auto.ref
 # e.g., my command: 
 # python /home/hukang/NeuralTE/utils/extract_non_auto_DNA.py \
 # --data /home/hukang/NeuralTE_experiment/Dataset1/all_repbase.ref \
@@ -211,7 +211,7 @@ Commands:
 ```bash
 # 8.1 Extract rice transposons from all_repbase.ref as the test set, with the remaining species as the training set
 python ${pathTo}/NeuralTE/utils/extract_species.py \
- --data_path ${pathTo}/all_repbase.ref \
+ --data_path ${Step1_out_dir}/all_repbase.ref \
  --out_dir ${out_dir} \
  --species 'Oryza sativa'
 # e.g., my command:
